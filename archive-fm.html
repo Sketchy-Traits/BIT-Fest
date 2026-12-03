@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive FM · Yesteryear</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="yesteryear.css">
+<link rel="stylesheet" href="archive-fm.css">
+<script type="module" src="archive-fm.js"></script>
+</head>
+<body class="archive-fm">
+<main>
+<nav class="stage-nav" aria-label="Festival stages">
+  <a class="stage-link main-link" href="index.html">✦ MAIN STAGE</a>
+  <a class="stage-link other-link" href="other-tent.html">✷ YESTERSTAGE</a>
+  <a class="stage-link archive-link active" aria-current="page" href="archive-fm.html">Archive FM</a>
+</nav>
+<section class="receiver" aria-labelledby="station">
+  <div class="faceplate">
+    <div class="station-line"><h1 id="station">Archive <em>FM</em></h1><span id="lamp">ON AIR</span></div>
+    <div class="dial" aria-hidden="true"><div class="frequencies"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span></div><i></i></div>
+    <div class="meters" aria-hidden="true">
+      <div class="meter"><div class="scale"></div><i></i><b>VU · L</b></div>
+      <div class="meter"><div class="scale"></div><i></i><b>VU · R</b></div>
+    </div>
+    <div class="controls">
+      <button id="tune" type="button">Tune in</button>
+      <button id="ears" type="button" aria-pressed="false">Put fingers in ears</button>
+    </div>
+    <p id="status" role="status">Tune in to hear the live archive.</p>
+    <p id="listeners"></p>
+    <audio id="radio" preload="none"></audio>
+  </div>
+</section>
+<section class="chat" aria-labelledby="chat-heading">
+  <h2 id="chat-heading">Archive chat</h2>
+  <p id="chat-status" role="status">Connecting to chat…</p>
+  <ol id="feed" aria-label="Comments at this point in the recording"></ol>
+  <form id="chat-form">
+    <label>Festival name <input id="nickname" maxlength="24" required autocomplete="nickname"></label>
+    <label>Comment <textarea id="message" maxlength="500" rows="2" required></textarea></label>
+    <button id="post" disabled>Post comment</button>
+  </form>
+</section>
+</main>
+</body>
+</html>

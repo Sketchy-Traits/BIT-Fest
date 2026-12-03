@@ -1,0 +1,2 @@
+export const firebaseConfig = {apiKey:"AIzaSyCxNfbUR5OXSYwLaGZ_wZ-VWUUFSyb2jQI",authDomain:"bit-fest-2fb2b.firebaseapp.com",databaseURL:"https://bit-fest-2fb2b-default-rtdb.europe-west1.firebasedatabase.app",projectId:"bit-fest-2fb2b",storageBucket:"bit-fest-2fb2b.firebasestorage.app",messagingSenderId:"160024758913",appId:"1:160024758913:web:33ca558647c34d7ac29b80"};
+export const audioRoot = "https://pub-36cd4f34933e414481fb1cf9f28e133e.r2.dev/archive-fm/";

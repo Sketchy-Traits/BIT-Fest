@@ -87,7 +87,7 @@ body.tent-arriving #tentTransition{opacity:1;transition:none}
 <div class="backdrops" aria-hidden="true"><div class="backdrop active" id="bgA"></div><div class="backdrop" id="bgB"></div></div><div class="shade" aria-hidden="true"></div><div class="scanlines" aria-hidden="true"></div>
 <main class="shell"><header class="topbar"><div><div class="brand stage-title">YESTERSTAGE</div><p class="tagline festival-byline">✦ YESTERYEAR <span aria-hidden="true">/</span> WE’RE STILL HERE</p></div><div class="clock">UK TRANSMISSION TIME<strong id="clock">--:--:--</strong></div></header>
 <div class="ticker"><span class="dot" id="liveDot"></span><span id="broadcastLabel">YESTERSTAGE / CONNECTING TO ARCHIVE</span><span class="muted">◈ EST. IN THE PAST · LIVE IN THE PRESENT</span></div>
-<nav class="stage-nav" aria-label="Festival stages"><a class="stage-link main-link" href="index.html">✦ MAIN STAGE</a><a class="stage-link other-link active" aria-current="page" href="other-tent.html">✷ YESTERSTAGE</a><a class="stage-link archive-link" href="archive-fm.html">Archive FM</a></nav>
+<nav class="stage-nav" aria-label="Festival stages"><a class="stage-link main-link" href="main-stage.html">✦ MAIN STAGE</a><a class="stage-link other-link active" aria-current="page" href="other-tent.html">✷ YESTERSTAGE</a><a class="stage-link archive-link" href="archive-fm.html">Archive FM</a></nav>
 <section class="hero" aria-label="Yesterstage"><div class="hero-content"><div><div class="eyebrow" id="eyebrow">◉ NOW TRANSMITTING / YESTERSTAGE</div><div class="year" id="year">----</div><h1 class="artist" id="artist">YESTERYEAR</h1><div class="mix" id="mix">Finding the current transmission…</div><div class="settime" id="settime">UK TIME</div><button class="cta" id="joinBtn" type="button">▶ TUNE INTO YESTERSTAGE</button><div class="named-join"><input id="joinNick" maxlength="24" placeholder="Your festival name (optional)" aria-label="Festival name"><button id="joinNamedBtn" type="button">🎟 JOIN WITH NAME</button></div><div class="status" id="status" role="status" aria-live="polite">Audio starts when you tune in.</div></div><div class="portrait-frame"><img class="portrait" id="portrait" alt="Current DJ artwork" referrerpolicy="no-referrer"><div class="portrait-caption" id="portraitCaption">ARCHIVE FILE / YESTERSTAGE</div></div></div></section>
 <section class="lower"><div class="panel"><h2>↗ UP NEXT</h2><div class="next-name" id="nextName">Loading…</div><div class="next-info" id="nextInfo">UK TIME</div><div class="countdown" id="countdown">--:--:--</div></div></section>
 <section class="social" aria-label="Festival community">
@@ -353,13 +353,19 @@ for(const link of tentLinks){
     Promise.resolve(window.yesteryearFadeOut?.()).finally(()=>{stop();window.location.href=link.href});
   });
 }
+const stageEntryUrl = new URL(location.href);
+const stageEntryAutoplay = stageEntryUrl.searchParams.get('tune') === '1';
+if (stageEntryAutoplay) {
+  stageEntryUrl.searchParams.delete('tune');
+  history.replaceState(history.state, '', stageEntryUrl);
+}
 let tentArrival=null;
 try{tentArrival=JSON.parse(sessionStorage.getItem('bitfest-tent-switch')||'null')}catch(e){}
 sessionStorage.removeItem('bitfest-tent-switch');
-if(tentArrival&&Date.now()-tentArrival.at<15000){
+if(stageEntryAutoplay||(tentArrival&&Date.now()-tentArrival.at<15000)){
   document.body.classList.add('tent-arriving');
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('tent-arriving')));
-  if(tentArrival.autojoin){
+  if(stageEntryAutoplay||tentArrival.autojoin){
     window.yesteryearArrival = true;
     // This uses the existing live-position seek logic, rather than starting at 0.
     setTimeout(()=>{

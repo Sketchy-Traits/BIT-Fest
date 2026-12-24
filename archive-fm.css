@@ -29,8 +29,8 @@ body.archive-fm{margin:0;background:radial-gradient(ellipse at top,#392317,#140d
 .archive-fm :focus-visible{outline:2px solid #fff0cb;outline-offset:3px}
 #status,#listeners,#chat-status{margin:12px 0 0;color:#e7bd8b}
 #listeners:empty{display:none}
-.chat{margin-top:25px;background:#21160f;border:1px solid #80532e;border-radius:13px;padding:clamp(14px,3vw,25px)}
-.chat h2{margin:0;font-family:Georgia,serif}
+.chat,.archive-credits{margin-top:25px;background:#21160f;border:1px solid #80532e;border-radius:13px;padding:clamp(14px,3vw,25px)}
+.chat h2,.archive-credits h2{margin:0;font-family:Georgia,serif}
 #feed{padding:0;list-style:none;max-height:310px;overflow:auto}
 #feed li{border-top:1px solid #78512c;padding:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
 .chat form{display:grid;gap:10px}
@@ -38,3 +38,6 @@ body.archive-fm{margin:0;background:radial-gradient(ellipse at top,#392317,#140d
 .chat input,.chat textarea{font:inherit;background:#130d09;color:inherit;border:1px solid #ac7b48;border-radius:5px;padding:8px;min-width:0}
 .chat button{justify-self:start}
 @media(prefers-reduced-motion:reduce){.is-playing .dial i{animation:none}}
+.archive-credits h3{margin:1.25rem 0 .4rem;color:#ffcf82}
+.archive-credits p{margin:.55rem 0 0}
+.archive-credits ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.25rem 1.5rem;margin:0;padding-left:1.25rem}

@@ -324,12 +324,18 @@ async function connectChat() {
   paint();
 }
 
+const stageEntryUrl = new URL(location.href);
+const stageEntryAutoplay = stageEntryUrl.searchParams.get('tune') === '1';
+if (stageEntryAutoplay) {
+  stageEntryUrl.searchParams.delete('tune');
+  history.replaceState(history.state, '', stageEntryUrl);
+}
 let arrival;
 try {
   arrival = JSON.parse(sessionStorage.getItem('bitfest-tent-switch') || 'null');
   sessionStorage.removeItem('bitfest-tent-switch');
 } catch {}
-if (arrival?.autojoin && Date.now() - arrival.at < 15000) start();
+if (stageEntryAutoplay || (arrival?.autojoin && Date.now() - arrival.at < 15000)) start();
 connectChat().catch(() => {
   chatStatus.textContent = 'Chat and listener count are currently unavailable.';
 });
